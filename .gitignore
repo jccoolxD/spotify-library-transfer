@@ -1,7 +1,7 @@
-playlists_a_suivre.html
-journal.txt
 client_id.txt
-sauvegarde.json
-progression.json
+backup.json
+progress.json
+log.txt
+playlists_to_follow.html
 *.tmp
 __pycache__/

@@ -1,56 +1,59 @@
-# Copie Spotify
+# Spotify Library Transfer
 
-Copie gratuitement la bibliothèque d'un compte Spotify vers un autre : titres likés, playlists, albums, podcasts, épisodes et artistes suivis.
+**English** | [Français](README.fr.md)
 
-*Free Python script that copies a Spotify library from one account to another. Prompts are in French.*
+Copy a Spotify library from one account to another for free: liked songs, playlists, albums, podcasts, episodes and followed artists.
 
-- Un seul fichier Python, sans dépendance à installer.
-- L'ancien compte est ouvert en lecture seule.
-- Les jetons de connexion restent en mémoire, jamais sur le disque.
-- Une copie interrompue reprend où elle en était.
+- A single Python file, with nothing else to install.
+- The old account is opened read-only.
+- Login tokens stay in memory, never on disk.
+- An interrupted copy resumes where it stopped.
+- Messages in English or French.
 
-## Prérequis
+## Requirements
 
-- Python 3.10 ou plus récent.
-- Un des deux comptes en Spotify Premium : Spotify l'exige pour créer une application développeur.
+- Python 3.10 or later.
+- Spotify Premium on one of the two accounts: Spotify requires it to create a developer app.
 
-## Créer l'accès Spotify
+## Create the Spotify access
 
-1. Connecte-toi au [tableau de bord développeur](https://developer.spotify.com/dashboard) avec le compte Premium.
-2. Clique sur *Create app*.
-3. Dans *Redirect URI*, mets exactement `http://127.0.0.1:8888/callback`.
-4. Coche *Web API* et enregistre.
-5. Dans *User Management*, ajoute l'autre compte.
-6. Copie le *Client ID*. Le *Client Secret* n'est pas utilisé.
+1. Log in to the [developer dashboard](https://developer.spotify.com/dashboard) with the Premium account.
+2. Click *Create app*.
+3. In *Redirect URI*, enter exactly `http://127.0.0.1:8888/callback`.
+4. Tick *Web API* and save.
+5. In *User Management*, add the other account.
+6. Copy the *Client ID*. The *Client Secret* is not used.
 
-## Utilisation
+## Usage
 
-Faire un essai, qui lit l'ancien compte sans rien écrire sur Spotify :
-
-```
-python copie_spotify.py --sauvegarde
-```
-
-Lancer la copie :
+Do a trial run, which reads the old account and writes nothing to Spotify:
 
 ```
-python copie_spotify.py
+python spotify_transfer.py --backup
 ```
 
-Le script affiche un lien pour chaque compte. Ouvre chacun dans une fenêtre de navigation privée différente : d'abord l'ancien compte, puis le nouveau.
+Start the copy:
 
-Ajoute `--ordre-exact` pour copier les titres likés un par un et garder leur ordre exact. C'est plus lent.
+```
+python spotify_transfer.py
+```
 
-## Limites
+The script shows one link per account. Open each in a separate private browsing window: the old account first, then the new one.
 
-- Non copiés : fichiers locaux, titres indisponibles, images et dossiers de playlists, historique d'écoute.
-- Les playlists d'autres personnes sont suivies, pas dupliquées. Si Spotify refuse (erreur 500), le script crée `playlists_a_suivre.html`, une page de liens pour les ajouter à la main.
-- Spotify limite le nombre de requêtes. Si la limite est atteinte, relance le script plus tard.
+Add `--exact-order` to copy liked songs one by one and keep their exact order. This is slower.
 
-## Fichiers créés
+Messages follow your computer's language. Add `--lang en` or `--lang fr` to choose it.
 
-`client_id.txt`, `sauvegarde.json`, `progression.json`, `journal.txt` et `playlists_a_suivre.html` contiennent des données personnelles. Ne les partage pas.
+## Limits
 
-## Avertissement
+- Not copied: local files, unavailable tracks, playlist images and folders, listening history.
+- Playlists by other people are followed, not duplicated. If Spotify refuses (error 500), the script creates `playlists_to_follow.html`, a page of links to add them by hand.
+- Spotify limits the number of requests. If you hit the limit, run the script again later.
 
-Projet non officiel, sans lien avec Spotify, fourni sans garantie.
+## Files created
+
+`client_id.txt`, `backup.json`, `progress.json`, `log.txt` and `playlists_to_follow.html` contain personal data. Do not share them.
+
+## Disclaimer
+
+Unofficial project, not affiliated with Spotify, provided without warranty.
