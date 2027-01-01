@@ -1,0 +1,7 @@
+playlists_a_suivre.html
+journal.txt
+client_id.txt
+sauvegarde.json
+progression.json
+*.tmp
+__pycache__/
